@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>MIDO Player</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="theme-purple">
+  <div class="app-container">
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar">
+      <div class="logo-area">
+        <div class="logo-icon">♪</div>
+        <div>
+          <h1>MIDO</h1>
+          <span>استمع .. واستمتع</span>
+        </div>
+      </div>
+
+      <nav class="nav-menu">
+        <button class="nav-btn active" data-tab="home">🏠 الرئيسية</button>
+        <button class="nav-btn" data-tab="library" id="addFilesBtn">➕ إضافة أغاني / فيديو</button>
+        <button class="nav-btn" data-tab="playlists">🎵 قوائم التشغيل</button>
+        <button class="nav-btn" data-tab="favorites">❤️ المفضلة</button>
+        <button class="nav-btn" data-tab="themes">🎨 الثيمات (6 أشكال)</button>
+        <button class="nav-btn" data-tab="about">ℹ️ حول البرنامج</button>
+      </nav>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="main-content">
+      <!-- شريط العنوان -->
+      <header class="titlebar">
+        <span id="updateStatus" class="update-badge"></span>
+        <div class="win-controls">
+          <button id="minBtn">—</button>
+          <button id="maxBtn">☐</button>
+          <button id="closeBtn">✕</button>
+        </div>
+      </header>
+
+      <!-- منطقة المشغل (صوت أو فيديو) -->
+      <section class="player-hero">
+        <div class="track-info">
+          <h2 id="currentTitle">اختر أغنية أو فيديو</h2>
+          <p id="currentArtist">MIDO Offline Player</p>
+        </div>
+        <div class="media-visual">
+          <video id="videoPlayer" class="hidden"></video>
+          <div id="audioArt" class="audio-art">🎧</div>
+        </div>
+      </section>
+
+      <!-- شريط التقدم والتحكم -->
+      <section class="controls-bar">
+        <div class="progress-wrap">
+          <span id="currentTime">00:00</span>
+          <input type="range" id="progressBar" value="0" min="0" max="100">
+          <span id="durationTime">00:00</span>
+        </div>
+
+        <div class="buttons-row">
+          <button id="shuffleBtn" title="عشوائي">🔀</button>
+          <button id="prevBtn" title="السابق">⏮</button>
+          <button id="playPauseBtn" class="play-btn" title="تشغيل / إيقاف">▶</button>
+          <button id="nextBtn" title="التالي">⏭</button>
+          <button id="repeatBtn" title="تكرار">🔁</button>
+          <div class="volume-wrap">
+            <span>🔊</span>
+            <input type="range" id="volumeBar" min="0" max="1" step="0.05" value="0.8">
+          </div>
+        </div>
+      </section>
+
+      <!-- قائمة التشغيل أو اختيار الثيمات -->
+      <section class="bottom-panel" id="playlistPanel">
+        <h3>قائمة التشغيل</h3>
+        <ul id="playlist" class="playlist-items">
+          <li class="empty-msg">اضغط على "إضافة أغاني / فيديو" لاختيار ملفاتك من الكمبيوتر (يشتغل بدون نت).</li>
+        </ul>
+      </section>
+
+      <section class="bottom-panel hidden" id="themesPanel">
+        <h3>اختر شكل البرنامج (الثيم)</h3>
+        <div class="themes-grid">
+          <button class="theme-card purple" data-theme="theme-purple">البنفسجي العصري</button>
+          <button class="theme-card blue" data-theme="theme-blue">الأزرق الكلاسيكي</button>
+          <button class="theme-card white" data-theme="theme-white">الأبيض النظيف</button>
+          <button class="theme-card gold" data-theme="theme-gold">الذهبي الفاخر</button>
+          <button class="theme-card green" data-theme="theme-green">الأخضر الهادئ</button>
+          <button class="theme-card red" data-theme="theme-red">الأحمر الحماسي</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+  <script src="renderer.js"></script>
+</body>
+</html>
